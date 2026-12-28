@@ -1,44 +1,32 @@
-# Claude setup: Low Tithe
+# Low Tithe for Claude
 
-**BLUF:** Low Tithe has two Claude versions: a JSON theme for Claude Code in the terminal and a small plugin for the Claude desktop app. `./install.sh` copies both. Then pick the theme once with `/theme` in the terminal and start a new desktop session. Edit the files here, not in `~/.claude/`, and re-run the script.
+Claude reads its theme from two places, so Low Tithe ships two files. `./install.sh` in the repo root copies both. Edit them here, never in `~/.claude/`, and run the script again.
 
-```
-claude-code/                → where it goes                   → how it turns on
-├── low-tithe.json      [T] → ~/.claude/themes/low-tithe.json → /theme, once
-└── desktop/low-tithe/  [D] → ~/.claude/skills/low-tithe/     → every new session
-```
-
-## 1. What is stored
-Each Claude surface reads its theme from a different place, so there are two files.
-
-| Tag | File | Goes to | What it does |
+| File | Copied to | What it does | Turn it on |
 | --- | --- | --- | --- |
-| [T] | `low-tithe.json` | `~/.claude/themes/low-tithe.json` | Terminal theme: dark base plus overrides for text (`#8b9a9a`), accents, diffs and message backgrounds |
-| [D] | `desktop/low-tithe/` | `~/.claude/skills/low-tithe/` | Desktop plugin: on `session.start` it calls `$.theme.set` with the Low Tithe colors |
-| [D] | `hooks/register.ts` | (inside [D]) | The palette: surfaces, text levels, role and git colors. Edit colors here |
-| [D] | `hooks/make-colors.js` | (inside [D]) | Generated helper that turns the palette into the full theme. Do not edit |
+| `low-tithe.json` | `~/.claude/themes/low-tithe.json` | Claude Code in the terminal: a dark base with overrides for text (`#8b9a9a`), accents, diffs and message backgrounds | `/theme` → **Low Tithe**, once |
+| `desktop/low-tithe/` | `~/.claude/skills/low-tithe/` | Claude desktop app: a small plugin that sets the Low Tithe colors when a session starts. The app colors the whole window from it | Open a new Code session |
 
-## 2. Install on a new machine
-The repo script already does the copying; only the "turn on" steps are by hand.
+Inside the desktop plugin, `hooks/register.ts` holds the palette (surfaces, text levels, role and git colors): edit colors there. `hooks/make-colors.js` turns the palette into the full theme; leave it as it is.
 
-1. Run `./install.sh` from the repo root (see the [root README](../README.md)).
-2. **Terminal [T]:** run `claude`, type `/theme`, choose **Low Tithe**. It is remembered after that.
-3. **Desktop [D]:** open a new Code session in the Claude desktop app. The plugin applies Low Tithe when the session starts; sessions that were already open keep the old look.
+## 1. Install by hand
 
-Only Claude files, no VS Code? Copy them by hand:
+Claude only, without VS Code? From the repo root:
 
 ```bash
-mkdir -p ~/.claude/themes ~/.claude/skills && cp claude-code/low-tithe.json ~/.claude/themes/ && rm -rf ~/.claude/skills/low-tithe && cp -r claude-code/desktop/low-tithe ~/.claude/skills/low-tithe
+mkdir -p ~/.claude/themes ~/.claude/skills/low-tithe && cp claude-code/low-tithe.json ~/.claude/themes/ && cp -R claude-code/desktop/low-tithe/. ~/.claude/skills/low-tithe/
 ```
 
-## 3. Change a color
-Change it in the repo, re-run the script, then reload the surface.
+Always copy over the installed files. Delete or rename `~/.claude/skills/low-tithe` only while Claude is fully quit: a missing folder strips the theme from every open window at once.
 
-- **Terminal:** edit a key in `low-tithe.json` `overrides`, re-run, then `/theme` again (or restart `claude`).
-- **Desktop:** edit `register.ts`, re-run, start a new session.
-- Keep the same hex values in both files and in `vscode/` so the three look alike.
+## 2. Change a color
 
-## 4. Lookup
-- **Desktop ignores the theme?** It drops a theme when soft text falls under 3:1 contrast. That is why `register.ts` darkens `role-warning-fill` to `#8f7740`; keep text colors at roughly 5:1–6.5:1.
-- **Chat text still bright on desktop:** the Claude Code chat view forces a minimum text lightness on dark themes; settings cannot lower it.
-- **Check the copies match the repo:** `diff claude-code/low-tithe.json ~/.claude/themes/low-tithe.json` and `diff -r claude-code/desktop/low-tithe ~/.claude/skills/low-tithe` (no output = same).
+- **Terminal:** edit a key under `overrides` in `low-tithe.json`, run the script, then `/theme` again.
+- **Desktop:** edit `register.ts`, run the script, open a new session.
+- Use the same hex values here and in `vscode/` so all apps match.
+
+## 3. Troubleshooting
+
+- **Desktop ignores the theme:** it drops a theme whose soft text falls under 3:1 contrast. That is why `register.ts` darkens `role-warning-fill` to `#8f7740`. Keep edited text colors at 5:1–6.5:1.
+- **Desktop chat text looks brighter:** the chat view forces a minimum text lightness on dark themes. Settings can't lower it.
+- **Installed copies differ from the repo?** No output from these means they match: `diff claude-code/low-tithe.json ~/.claude/themes/low-tithe.json` and `diff -r claude-code/desktop/low-tithe ~/.claude/skills/low-tithe`.

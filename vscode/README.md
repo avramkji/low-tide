@@ -14,8 +14,8 @@ Body text sits at about **5:1 contrast**: readable, but well below the 15:1+ of 
 Clone (or fork first, then clone your fork) and build the package yourself. Needs Node.js:
 
 ```bash
-git clone https://github.com/avramkji/low-tide.git
-cd low-tide/vscode
+git clone https://github.com/avramkji/low-tide.git low-tithe
+cd low-tithe/vscode
 npx @vscode/vsce package --out ../dist/
 code --install-extension ../dist/low-tithe-theme-1.0.0.vsix --force
 ```
