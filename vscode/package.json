@@ -1,6 +1,6 @@
 {
-	"name": "low-tide-theme",
-	"displayName": "Low Tide",
+	"name": "low-tithe-theme",
+	"displayName": "Low Tithe",
 	"description": "Muted, low-glare dark theme",
 	"version": "1.0.0",
 	"publisher": "local",
@@ -13,9 +13,9 @@
 	"contributes": {
 		"themes": [
 			{
-				"label": "Low Tide",
+				"label": "Low Tithe",
 				"uiTheme": "vs-dark",
-				"path": "./themes/low-tide-color-theme.json"
+				"path": "./themes/low-tithe-color-theme.json"
 			}
 		]
 	}

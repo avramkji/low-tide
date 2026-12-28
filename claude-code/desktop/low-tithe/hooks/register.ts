@@ -2,10 +2,10 @@ import type { Register, ThemeColorInputs, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 
-// Low Tide: the muted, low-glare dark theme from vscode/, for the Claude desktop app.
+// Low Tithe: the muted, low-glare dark theme from vscode/, for the Claude desktop app.
 // The text is deliberately soft (about 5:1 to 6.5:1), not high contrast.
 const { theme } = makeColors({
-  label: 'Low Tide',
+  label: 'Low Tithe',
   only: 'dark',
   dark: {
     roles: { accent: '#6696c4', danger: '#c66a62', success: '#93a05a', warning: '#bb9c55', pro: '#8a8cc4' },
@@ -24,7 +24,7 @@ const { theme } = makeColors({
   },
 })
 
-// The app tints highlights with the warning fill. Low Tide's own yellow is too light there:
+// The app tints highlights with the warning fill. Low Tithe's own yellow is too light there:
 // soft text would fall under 3:1 and Desktop would then ignore the whole theme.
 const dark: ThemeColorInputs = {
   ...theme.inputs.dark,
