@@ -1,7 +1,7 @@
 {
 	"name": "low-tithe-theme",
 	"displayName": "Low Tithe",
-	"description": "Muted, low-glare dark theme",
+	"description": "Muted, low-glare dark theme: soft grey-teal text on deep sea-teal, about 5:1 contrast",
 	"version": "1.0.0",
 	"publisher": "local",
 	"icon": "images/icon.png",
@@ -20,6 +20,20 @@
 	"categories": [
 		"Themes"
 	],
+	"keywords": [
+		"theme",
+		"dark",
+		"dark theme",
+		"low contrast",
+		"muted",
+		"teal",
+		"eye comfort",
+		"low glare"
+	],
+	"galleryBanner": {
+		"color": "#0d2830",
+		"theme": "dark"
+	},
 	"contributes": {
 		"themes": [
 			{
@@ -32,6 +46,8 @@
 	"files": [
 		"themes/",
 		"images/",
-		"LICENSE"
+		"LICENSE",
+		"README.md",
+		"CHANGELOG.md"
 	]
 }
