@@ -10,6 +10,19 @@ Body text sits at about **5:1 contrast**: readable, but well below the 15:1+ of 
 - **From a `.vsix` file:** `Ctrl+Shift+P` → **Extensions: Install from VSIX…**
 - **Turn it on:** `Ctrl+K Ctrl+T` → **Low Tithe**.
 
+### From source
+
+Clone (or fork first, then clone your fork) and build the package yourself. Needs Node.js:
+
+```bash
+git clone https://github.com/avramkji/low-tide.git
+cd low-tide/vscode
+npx @vscode/vsce package --out ../dist/
+code --install-extension ../dist/low-tithe-theme-1.0.0.vsix --force
+```
+
+For Cursor, use `cursor --install-extension`. On Linux or macOS, `./install.sh` in the repo root also installs the Claude Code versions.
+
 ## Palette
 
 | Role | Color | Contrast on background |

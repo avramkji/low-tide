@@ -21,21 +21,50 @@ Each app reads its theme from a different place, so the same colors live in thre
 Claude-only steps: [claude-code/README.md](claude-code/README.md).
 
 ## 2. Install
-The script copies the three themes. It does not change your other VS Code settings.
+Pick one route: clone to use it as is, fork to keep your own color changes, or build a `.vsix` package. `install.sh` needs bash (Linux, macOS, or WSL on Windows) and does not change your other VS Code settings.
 
-1. Clone this repo.
-2. Run `./install.sh`.
-3. Reload VS Code (`Ctrl+Shift+P` → Developer: Reload Window), then pick **Low Tithe** with `Ctrl+K Ctrl+T` if it is not already active.
-4. In Claude Code, type `/theme` and choose **Low Tithe**.
-5. Open a new Code session in the Claude desktop app.
+**A. Clone and install**
 
-Desktop plugin only, without cloning: in Claude Code run
+```bash
+git clone https://github.com/avramkji/low-tide.git
+cd low-tide
+./install.sh
+```
+
+**B. Fork, then install your copy.** Click **Fork** at the top of the GitHub page, then (replace `YOUR-USER`):
+
+```bash
+git clone https://github.com/YOUR-USER/low-tide.git
+cd low-tide
+git remote add upstream https://github.com/avramkji/low-tide.git
+./install.sh
+```
+
+Later, pull in new upstream changes with `git pull upstream main`, then re-run `./install.sh`.
+
+**C. Build and install a `.vsix` (VS Code / Cursor only).** Needs Node.js.
+
+```bash
+cd low-tide/vscode
+npx @vscode/vsce package --out ../dist/
+code --install-extension ../dist/low-tithe-theme-1.0.0.vsix --force
+```
+
+For Cursor, use `cursor --install-extension` instead of `code`.
+
+**Then turn it on**
+
+1. Reload VS Code (`Ctrl+Shift+P` → Developer: Reload Window), then pick **Low Tithe** with `Ctrl+K Ctrl+T`.
+2. In Claude Code, type `/theme` and choose **Low Tithe**.
+3. Open a new Code session in the Claude desktop app.
+
+**Claude desktop plugin only, without cloning:** in Claude Code run
 
 ```
 /plugin install low-tithe --marketplace avramkji/low-tide
 ```
 
-Cursor uses `~/.cursor/extensions/` instead of `~/.vscode/extensions/`. Point the script there with `VSCODE_EXT_DIR`.
+**Cursor with `install.sh`:** Cursor reads `~/.cursor/extensions/`, so run `VSCODE_EXT_DIR=~/.cursor/extensions ./install.sh`.
 
 ## 3. Change a color
 Change it in this repo, re-run `./install.sh`, then reload the app.
