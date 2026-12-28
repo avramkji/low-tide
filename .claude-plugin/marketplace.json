@@ -1,0 +1,12 @@
+{
+  "name": "low-tithe",
+  "owner": { "name": "Avram" },
+  "plugins": [
+    {
+      "name": "low-tithe",
+      "source": "./claude-code/desktop/low-tithe",
+      "description": "Low Tithe: a muted, low-glare dark theme for the Claude desktop app",
+      "version": "0.1.0"
+    }
+  ]
+}

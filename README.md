@@ -29,6 +29,12 @@ The script copies the three themes. It does not change your other VS Code settin
 4. In Claude Code, type `/theme` and choose **Low Tithe**.
 5. Open a new Code session in the Claude desktop app.
 
+Desktop plugin only, without cloning: in Claude Code run
+
+```
+/plugin install low-tithe --marketplace avramkji/low-tide
+```
+
 Cursor uses `~/.cursor/extensions/` instead of `~/.vscode/extensions/`. Point the script there with `VSCODE_EXT_DIR`.
 
 ## 3. Change a color

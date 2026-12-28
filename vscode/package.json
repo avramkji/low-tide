@@ -4,6 +4,15 @@
 	"description": "Muted, low-glare dark theme",
 	"version": "1.0.0",
 	"publisher": "local",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/avramkji/low-tide.git"
+	},
+	"bugs": {
+		"url": "https://github.com/avramkji/low-tide/issues"
+	},
+	"homepage": "https://github.com/avramkji/low-tide#readme",
 	"engines": {
 		"vscode": "^1.70.0"
 	},
