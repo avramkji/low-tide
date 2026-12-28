@@ -114,6 +114,20 @@ git pull
 
 For a `.vsix` install, rebuild and reinstall with the commands in [route B](#b-build-and-install-a-vsix). `--force` replaces the old copy.
 
+`install.sh` copies files over the installed ones and never deletes first, so Claude sessions that are already open keep their theme while you update.
+
+**Switching from the old Low Tide name:** the theme used to be called Low Tide. The colors are the same, but Claude loads it by name, so switch once:
+
+1. Run `./install.sh`. It installs Low Tithe next to Low Tide and leaves the old copy alone.
+2. Open a **new** Code session in the Claude desktop app, and pick **Low Tithe** with `/theme` in Claude Code and `Ctrl+K Ctrl+T` in VS Code.
+3. Once it looks right, remove the old copies. The script prints the exact command; it is:
+
+```bash
+rm -rf ~/.vscode/extensions/local.low-tide-theme-1.0.0 ~/.claude/themes/low-tide.json ~/.claude/skills/low-tide
+```
+
+Don't remove the old copy before step 2: an open session loses its theme the moment its folder disappears.
+
 **Uninstall:**
 
 ```bash
@@ -156,6 +170,8 @@ Companies can set **managed settings**: rules from an admin that override your o
 | Problem | Fix |
 | --- | --- |
 | **Low Tithe** shows twice in the theme list | An old copy is left over. Delete the folders in [Uninstall](#5-update-or-uninstall), then install once |
+| Both **Low Tide** and **Low Tithe** are listed | You're mid-switch from the old name. Finish the [switch steps](#5-update-or-uninstall) |
+| An open Claude session lost its theme | Its theme folder was removed while it was open. Open a new session |
 | Claude desktop ignores the theme | The app drops any theme whose soft text falls below 3:1 contrast. Keep text colors around 5:1 to 6.5:1 if you edit them |
 | Claude desktop chat text still looks bright | The chat view forces a minimum text lightness on dark themes. Settings can't lower it |
 | `./install.sh: Permission denied` | Run `chmod +x install.sh`, then try again |
