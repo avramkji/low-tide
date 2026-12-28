@@ -29,7 +29,7 @@ Soft grey-teal text on deep sea-teal, with calm accents and no pure white. Body 
 | Claude Code (terminal) | `claude-code/low-tithe.json` | `~/.claude/themes/low-tithe.json` |
 | Claude desktop app | `claude-code/desktop/low-tithe/` | `~/.claude/skills/low-tithe/` |
 
-The theme is not on the VS Code Marketplace or Open VSX yet. Until it is, install it with one of the routes below.
+The theme is not published on any marketplace yet (VS Code Marketplace, Open VSX, or a Claude plugin marketplace). For now, install it from this repo with one of the routes below.
 
 ## 2. Quick install
 
@@ -58,7 +58,6 @@ Pick the one that fits.
 | Use it as is | [Quick install](#2-quick-install) |
 | Keep my own color changes | [A. Fork](#a-fork-and-install-your-copy) |
 | Install only the editor theme, or I'm on Windows without WSL | [B. Build a `.vsix`](#b-build-and-install-a-vsix) |
-| Install only the Claude desktop theme | [C. Claude plugin](#c-claude-desktop-plugin-only) |
 
 ### A. Fork and install your copy
 
@@ -93,14 +92,6 @@ code --install-extension ../dist/low-tithe-theme-1.0.0.vsix --force
 - **Cursor:** use `cursor --install-extension` instead of `code`.
 - **No terminal command?** `Ctrl+Shift+P` → **Extensions: Install from VSIX…** → pick the file in `dist/`.
 
-### C. Claude desktop plugin only
-
-No clone needed. In Claude Code, run:
-
-```
-/plugin install low-tithe --marketplace avramkji/low-tide
-```
-
 ## 4. Turn it on
 
 Each app needs one step after installing.
@@ -132,7 +123,6 @@ rm -rf ~/.claude/skills/low-tithe
 ```
 
 - **Installed from a `.vsix`:** `code --uninstall-extension local.low-tithe-theme` (or `cursor --uninstall-extension …`).
-- **Installed the Claude plugin:** run `/plugin uninstall low-tithe` in Claude Code.
 
 Then pick another theme in each app.
 
@@ -150,16 +140,15 @@ Use the same hex values in all three so the apps keep matching. More detail on t
 
 ## 7. Work computers and managed Claude
 
-Companies can set **managed settings**: rules from an admin that override your own Claude settings. If they block Low Tithe, the install simply fails or the theme doesn't apply. Nothing breaks.
+Companies can set **managed settings**: rules from an admin that override your own Claude settings. If they block Low Tithe, the theme simply doesn't apply. Nothing breaks.
 
 | Admin policy | What you'll see |
 | --- | --- |
-| Only approved plugin marketplaces (`strictKnownMarketplaces`) | `/plugin install low-tithe …` is refused |
-| Only admin hooks, or no hooks (`allowManagedHooksOnly`, `disableAllHooks`) | The desktop plugin installs, but the theme never applies |
+| Only admin hooks, or no hooks (`allowManagedHooksOnly`, `disableAllHooks`) | The desktop theme is copied, but never applies |
 | A fixed list of plugins | Only the admin's plugins run |
 
 - **Check what applies to you:** run `/status` in Claude Code. It shows whether managed settings are active.
-- **If it's blocked:** ask your IT or Claude admin to allow `avramkji/low-tide`. Please don't work around company policy.
+- **If it's blocked:** ask your IT or Claude admin before using it. Please don't work around company policy.
 - **Also check your employer's own rules:** some workplaces need approval for any add-on, even one Claude allows.
 
 ## 8. Troubleshooting
