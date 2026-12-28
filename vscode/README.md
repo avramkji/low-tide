@@ -6,8 +6,8 @@ Body text sits at about **5:1 contrast**: readable, but well below the 15:1+ of 
 
 ## Install
 
-- **From a `.vsix` file:** `Ctrl+Shift+P` → **Extensions: Install from VSIX…**
-- **Turn it on:** `Ctrl+K Ctrl+T` → **Low Tithe**.
+- **From a `.vsix` file:** `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) → **Extensions: Install from VSIX…**
+- **Turn it on:** `Ctrl+K Ctrl+T` (Mac: `Cmd+K Cmd+T`) → **Low Tithe**.
 
 ### From source
 

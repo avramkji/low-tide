@@ -22,12 +22,14 @@ The script copies the theme into these folders and changes nothing else. Then tu
 
 | App | Copied to | Turn it on |
 | --- | --- | --- |
-| VS Code | `~/.vscode/extensions/local.low-tithe-theme-1.0.0/` | Reload the window, then `Ctrl+K Ctrl+T` → **Low Tithe** |
+| VS Code | `~/.vscode/extensions/local.low-tithe-theme-1.0.0/` | `Ctrl+Shift+P` → **Developer: Reload Window**, then `Ctrl+K Ctrl+T` → **Low Tithe** |
 | Claude Code (terminal) | `~/.claude/themes/low-tithe.json` | `/theme` → **Low Tithe** |
 | Claude desktop app | `~/.claude/skills/low-tithe/` | Open a new Code session. It colors the whole window |
 
+**On a Mac,** use `Cmd` wherever this page says `Ctrl`, and quit Claude with `Cmd+Q`: closing the window leaves it running.
+
 - **Cursor:** `VSCODE_EXT_DIR=~/.cursor/extensions ./install.sh`
-- **Editor only, or Windows without WSL:** build a `.vsix` (needs Node.js), then install it. In Cursor use `cursor` instead of `code`.
+- **Editor only, or Windows without WSL:** build a `.vsix` (needs Node.js), then install it. In Cursor use `cursor` instead of `code`. On a Mac, if `code` is not found, run **Shell Command: Install 'code' command in PATH** from the command palette first.
 
 ```bash
 cd low-tithe/vscode

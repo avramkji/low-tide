@@ -16,6 +16,6 @@ cp "$here/claude-code/low-tithe.json" "$HOME/.claude/themes/low-tithe.json"
 copy_over "$here/claude-code/desktop/low-tithe" "$HOME/.claude/skills/low-tithe"
 
 echo "Done."
-echo "- VS Code / Cursor: reload the window, then Ctrl+K Ctrl+T -> Low Tithe."
+echo "- VS Code / Cursor: reload the window, then Ctrl+K Ctrl+T (Mac: Cmd+K Cmd+T) -> Low Tithe."
 echo "- Claude Code terminal: /theme -> Low Tithe."
 echo "- Claude desktop: open a NEW Code session (open ones keep their current look)."
