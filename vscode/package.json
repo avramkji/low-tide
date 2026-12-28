@@ -28,5 +28,10 @@
 				"path": "./themes/low-tithe-color-theme.json"
 			}
 		]
-	}
+	},
+	"files": [
+		"themes/",
+		"images/",
+		"LICENSE"
+	]
 }
