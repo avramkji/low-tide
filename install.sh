@@ -19,15 +19,3 @@ echo "Done."
 echo "- VS Code / Cursor: reload the window, then Ctrl+K Ctrl+T -> Low Tithe."
 echo "- Claude Code terminal: /theme -> Low Tithe."
 echo "- Claude desktop: open a NEW Code session (open ones keep their current look)."
-
-old=()
-[ -d "$exts/local.low-tide-theme-1.0.0" ] && old+=("$exts/local.low-tide-theme-1.0.0")
-[ -f "$HOME/.claude/themes/low-tide.json" ] && old+=("$HOME/.claude/themes/low-tide.json")
-[ -d "$HOME/.claude/skills/low-tide" ] && old+=("$HOME/.claude/skills/low-tide")
-if [ ${#old[@]} -gt 0 ]; then
-  echo
-  echo "Old Low Tide copies are still installed and were left alone:"
-  printf '  %s\n' "${old[@]}"
-  echo "Once a new session looks right with Low Tithe, remove them with:"
-  printf '  rm -rf'; printf ' "%s"' "${old[@]}"; echo
-fi
