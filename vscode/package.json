@@ -4,6 +4,7 @@
 	"description": "Muted, low-glare dark theme",
 	"version": "1.0.0",
 	"publisher": "local",
+	"icon": "images/icon.png",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
